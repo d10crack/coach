@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Plan 2027</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e2dfd8;--card:#f2f0ea;--pri:#2f5d8a;--study:#d7e4f2;--work:#ecebe7;--train:#f6e2c2;--ppl:#d5ecd9;--acad:#e3d9f2;--red:#b3261e;--ok:#2e7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe7;--mut:#9d9b95;--line:#33322f;--card:#21201d;--pri:#8ab4e0;--study:#26384c;--work:#2a2926;--train:#4a3a20;--ppl:#22422b;--acad:#3a2f4d;--red:#ff8a80;--ok:#7fd19b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;padding-top:env(safe-area-inset-top);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 4px;max-width:980px;margin:auto}
+.top h1{font-size:18px;margin:0}
+nav{display:flex;gap:4px;overflow-x:auto;padding:4px 10px 8px;max-width:980px;margin:auto}
+nav button{flex:0 0 auto}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+button.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+main{max-width:980px;margin:auto;padding:12px 14px 60px}
+h2{font-size:17px;margin:18px 0 8px}
+h3{font-size:15px;margin:14px 0 6px}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+@media(max-width:720px){.grid7{grid-template-columns:1fr}}
+.day h4{margin:0 0 4px;font-size:13px}
+.b{border-radius:6px;padding:5px 7px;margin-bottom:4px;font-size:12.5px;line-height:1.3}
+.b small{display:block;color:var(--mut);font-size:11px}
+.study{background:var(--study)}.work{background:var(--work)}.train{background:var(--train)}.trainPeople,.people{background:var(--ppl)}.academy{background:var(--acad)}
+.tot{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tot div{background:var(--card);border-radius:8px;padding:8px 12px;min-width:120px}
+.tot b{display:block;font-size:20px}
+.note{border-left:3px solid var(--pri);padding:6px 10px;margin:8px 0;background:var(--card);font-size:13.5px}
+.month{border-bottom:1px solid var(--line);padding:8px 0}
+.month>b{display:inline-block;width:46px}
+.it{display:flex;gap:8px;align-items:flex-start;padding:3px 0 3px 46px;font-size:14px}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:10px;white-space:nowrap;margin-top:2px}
+.t-race{background:var(--train)}.t-deadline{background:#f3c9c5;color:#5a0f0a}.t-people{background:var(--ppl)}.t-study{background:var(--study)}.t-clash{background:var(--red);color:#fff}.t-travel{background:var(--acad)}
+.lesson{border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.lesson summary{padding:10px 12px;cursor:pointer;font-weight:600;list-style:none}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson summary span{font-weight:400;color:var(--mut);display:block;font-size:13px}
+.lesson .body{padding:0 12px 12px}
+.line{background:var(--card);border-radius:6px;padding:6px 10px;margin:4px 0;font-style:italic}
+.line.bad{text-decoration:line-through;opacity:.65}
+.src{font-size:12px;color:var(--mut)}
+.src a{color:var(--pri)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}
+.opt.right{border-color:var(--ok);outline:2px solid var(--ok)}
+.opt.wrong{border-color:var(--red);opacity:.75}
+.card{background:var(--card);border-radius:10px;padding:12px;margin:8px 0}
+.lvl{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.lvl .n{font-weight:700;font-size:18px;text-align:center}
+.dots span{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ok);margin-right:3px}
+.dots span.f{background:var(--ok)}
+.dots span.x{border:0;width:auto;height:auto}
+.lvl.lock{opacity:.5}
+textarea,input,select{font:inherit;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 8px}
+textarea{min-height:54px;resize:vertical}
+label{font-size:12.5px;color:var(--mut);display:block;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.timer{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.printonly{display:none}
+@media print{header,.noprint{display:none!important}body{background:#fff;color:#000;font-size:10.5pt}main{max-width:none;padding:0}.sec{break-before:page}.sec:first-of-type{break-before:auto}.grid7{grid-template-columns:repeat(7,1fr);gap:3px}.b{font-size:8pt}.lesson,.card,.month,.lvl,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="noprint">
+ <div class="top"><a href="./" style="color:var(--pri);text-decoration:none">← Coach</a><h1>Plan 2027</h1><button id="printBtn">Print / PDF</button></div>
+ <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+(function(){var L=window.LIFE||JSON.parse(localStorage.getItem('coachLife')||'null');
+if(!L||!L.app){document.getElementById('main').innerHTML='<div class="note">Open the Coach app once (it unlocks this page), then come back.</div>';return}
+window.__L0=L;var s=document.createElement('script');s.textContent=L.app;document.body.appendChild(s)})();
+</script>
+</body>
+</html>
